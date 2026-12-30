@@ -62,7 +62,8 @@ var SITE_CONFIG = {
     backgroundImage: null,
     video: {
       src: "https://res.cloudinary.com/mec6mcyh/video/upload/ar_16:9,c_fill,w_1920,q_auto:best,f_mp4/v1798306780/HERO_section.mp4",
-      mobileSrc: "https://res.cloudinary.com/mec6mcyh/video/upload/ar_16:9,c_fill,w_1920,q_auto:best,f_mp4/v1798306780/HERO_section.mp4",
+      mobileSrc:
+        "https://res.cloudinary.com/mec6mcyh/video/upload/ar_16:9,c_fill,w_1920,q_auto:best,f_mp4/v1798306780/HERO_section.mp4",
       poster: "assets/images/hero-loop-poster.jpg",
     },
   },
@@ -110,8 +111,7 @@ var SITE_CONFIG = {
     pageTitle: "About Dual Frame Media",
     pageSubtitle: "We turn bold concepts into unforgettable visual experiences",
     title: "Crafting Visuals That Command Attention",
-    description:
-      "Cinematic content that engages audiences and grows brands.",
+    description: "Cinematic content that engages audiences and grows brands.",
     mission: {
       title: "Our Mission",
       description:
@@ -141,21 +141,25 @@ var SITE_CONFIG = {
       {
         icon: `<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polygon points="10,8.5 10,15.5 16,12"/></svg>`,
         title: "Audience Impact",
-        description: "Visuals designed to captivate audiences and drive results.",
+        description:
+          "Visuals designed to captivate audiences and drive results.",
       },
     ],
     whatWeShoot: [
       {
         title: "Brand Content & Films",
-        description: "Story-driven commercials, campaign visuals, and brand films built to stand out.",
+        description:
+          "Story-driven commercials, campaign visuals, and brand films built to stand out.",
       },
       {
         title: "Social Media Content",
-        description: "High-retention reels and short-form content crafted for creators and businesses.",
+        description:
+          "High-retention reels and short-form content crafted for creators and businesses.",
       },
       {
         title: "Events & Automotive",
-        description: "High-energy event coverage, aftermovies, and cinematic automotive shoots.",
+        description:
+          "High-energy event coverage, aftermovies, and cinematic automotive shoots.",
       },
     ],
     founderNote: {
@@ -230,7 +234,8 @@ var SITE_CONFIG = {
         {
           number: "04",
           title: "Delivery",
-          description: "High-resolution exports ready for web, social, and ads.",
+          description:
+            "High-resolution exports ready for web, social, and ads.",
         },
       ],
     },
@@ -349,6 +354,34 @@ var SITE_CONFIG = {
           "assets/images/3RD_7603.jpg",
         ],
       },
+      {
+        title: "Cafe & Drinks",
+        category: "FOOD & BEVERAGE",
+        description: "Moody drink and cafe photography.",
+        image: "assets/images/drink-1.png",
+        imagePosition: "center 55%",
+        link: "project.html?p=cafe-and-drinks",
+        gallery: [
+          "assets/images/drink-1.png",
+          "assets/images/drink-2.png",
+          "assets/images/drink-3.png",
+          "assets/images/drink-4.png",
+          "assets/images/drink-5.png",
+        ],
+      },
+      {
+        title: "Watches",
+        category: "PRODUCT & LUXURY",
+        description: "Close-up product photography of watches.",
+        image: "assets/images/watch-1.jpg",
+        imagePosition: "center center",
+        link: "project.html?p=watches",
+        gallery: [
+          "assets/images/watch-1.jpg",
+          "assets/images/watch-2.jpg",
+          "assets/images/watch-3.jpg",
+        ],
+      },
     ],
 
     videos: [
@@ -401,22 +434,25 @@ var SITE_CONFIG = {
       {
         title: "Tint and Orange",
         category: "VIDEO",
-        description: "Video coverage and visual storytelling for Tint and Orange.",
-        image: "https://res.cloudinary.com/mec6mcyh/video/upload/so_5,c_fill,g_auto,w_800,h_500/v1798654791/tint_and_orange.jpg",
+        description: "A brand film shot on the move.",
+        image:
+          "https://res.cloudinary.com/mec6mcyh/video/upload/so_5,c_fill,g_auto,w_800,h_500/v1798654791/tint_and_orange.jpg",
         link: "#",
       },
       {
         title: "V Legends",
         category: "VIDEO",
-        description: "Video coverage and visual storytelling for V Legends.",
-        image: "https://res.cloudinary.com/mec6mcyh/video/upload/so_6,c_fill,g_auto,w_800,h_500/v1798654808/V-legends_page_reel.jpg",
+        description: "Brand video for a gym and MMA community.",
+        image:
+          "https://res.cloudinary.com/mec6mcyh/video/upload/so_6,c_fill,g_auto,w_800,h_500/v1798654808/V-legends_page_reel.jpg",
         link: "#",
       },
       {
         title: "Bloom x Sunburn",
         category: "VIDEO",
-        description: "Video coverage and visual storytelling for Bloom x Sunburn.",
-        image: "https://res.cloudinary.com/mec6mcyh/video/upload/so_3,c_fill,g_auto:faces,w_800,h_500/v1798654727/Bloom_x_sunbrun_reel_1.jpg",
+        description: "Festival coverage, full of colour and energy.",
+        image:
+          "https://res.cloudinary.com/mec6mcyh/video/upload/so_3,c_fill,g_auto:faces,w_800,h_500/v1798654727/Bloom_x_sunbrun_reel_1.jpg",
         link: "#",
       },
     ],
