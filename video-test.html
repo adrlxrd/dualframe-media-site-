@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hero video checker</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;background:#0c0c0c;color:#eee;margin:0;padding:24px;max-width:760px}
+  h1{font-size:1.3rem;margin:0 0 4px}
+  p.sub{color:#999;margin:0 0 20px}
+  .row{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid #2a2a2a;border-radius:10px;margin-bottom:8px;background:#141414}
+  .dot{flex:0 0 14px;height:14px;border-radius:50%;margin-top:5px;background:#555}
+  .ok .dot{background:#22c55e}.bad .dot{background:#ef4444}.warn .dot{background:#f59e0b}
+  .row b{display:block}.row span{color:#aaa;font-size:.92rem}
+  video{width:100%;max-height:300px;background:#000;border-radius:10px;margin:16px 0;object-fit:cover}
+  #verdict{margin-top:18px;padding:14px 16px;border-radius:10px;background:#1b1b1b;border-left:4px solid #ef4444}
+  code{background:#222;padding:1px 6px;border-radius:5px}
+</style>
+</head>
+<body>
+<h1>Hero video checker</h1>
+<p class="sub">Upload this file next to <code>index.html</code>, open it on your live site, and read the results.</p>
+
+<video id="v" muted loop playsinline autoplay preload="auto" poster="assets/images/hero-loop-poster.jpg"></video>
+<div id="out"></div>
+<div id="verdict">Running checks…</div>
+
+<script>
+const out = document.getElementById('out');
+const problems = [];
+function row(state, title, detail){
+  const d = document.createElement('div');
+  d.className = 'row ' + state;
+  d.innerHTML = '<div class="dot"></div><div><b></b><span></span></div>';
+  d.querySelector('b').textContent = title;
+  d.querySelector('span').textContent = detail || '';
+  out.appendChild(d);
+  if (state === 'bad') problems.push(title + (detail ? ' — ' + detail : ''));
+}
+
+async function check(path, label, needle){
+  try{
+    const r = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok){ row('bad', label + ' not found (HTTP ' + r.status + ')', 'Expected at: ' + path); return null; }
+    const kb = Math.round((+r.headers.get('content-length') || 0) / 1024);
+    if (needle){
+      const txt = await r.text();
+      if (!txt.includes(needle)){ row('bad', label + ' is the OLD version', 'It loads, but is missing "' + needle + '". Upload the new file and hard refresh.'); return txt; }
+      row('ok', label + ' is up to date', path);
+      return txt;
+    }
+    row('ok', label + ' found', path + (kb ? ' · ' + kb + ' KB' : ''));
+    return r;
+  }catch(e){ row('bad', label + ' could not be loaded', e.message); return null; }
+}
+
+(async function(){
+  await check('assets/videos/hero-loop.mp4', 'Desktop video (hero-loop.mp4)');
+  await check('assets/videos/hero-loop-mobile.mp4', 'Phone video (hero-loop-mobile.mp4)');
+  await check('assets/images/hero-loop-poster.jpg', 'Poster image');
+  await check('assets/css/style.css', 'style.css', '.hero-video');
+  await check('assets/js/main.js', 'main.js', 'hero-video');
+  const idx = await check('index.html', 'index.html', 'id="hero"');
+
+  const v = document.getElementById('v');
+  const can = v.canPlayType('video/mp4; codecs="avc1.640028"');
+  row(can ? 'ok' : 'bad', can ? 'This browser can play the video format (H.264)' : 'This browser cannot play H.264 video', can ? '' : 'Try Chrome, Edge, Firefox or Safari.');
+
+  v.src = 'assets/videos/hero-loop.mp4';
+  v.muted = true;
+  let started = false;
+  v.addEventListener('playing', () => { started = true; });
+  v.addEventListener('error', () => {
+    const codes = {1:'loading was aborted',2:'network error',3:'the file is damaged or cannot be decoded',4:'file missing or format not supported'};
+    row('bad', 'Video failed to load', codes[v.error && v.error.code] || 'unknown error');
+  });
+  const p = v.play(); if (p && p.catch) p.catch(() => {});
+
+  await new Promise(r => setTimeout(r, 3500));
+  if (started && v.currentTime > 0.5) row('ok', 'Video is playing', 'Current time: ' + v.currentTime.toFixed(1) + 's · muted: ' + v.muted + ' · looping: ' + v.loop);
+  else if (v.paused && !v.error) row('warn', 'Video is loaded but paused', 'The browser blocked autoplay. Tap the video above. If it plays then, autoplay is blocked on this device (e.g. Low Power Mode).');
+  else if (!v.error) row('warn', 'Video is still loading', 'Slow connection? Wait a few seconds and refresh this page.');
+
+  const verdict = document.getElementById('verdict');
+  if (!problems.length){
+    verdict.style.borderColor = '#22c55e';
+    verdict.innerHTML = '<b>All checks passed.</b> The files are in place. If the home page still shows no video, hard refresh it (Ctrl+Shift+R) or open it in a private window.';
+  }else{
+    verdict.innerHTML = '<b>Found ' + problems.length + ' problem' + (problems.length > 1 ? 's' : '') + ':</b><ul style="margin:8px 0 0 18px;padding:0">' +
+      problems.map(x => '<li>' + x.replace(/</g, '&lt;') + '</li>').join('') + '</ul><p style="margin:10px 0 0;color:#aaa">Send me a screenshot of this page and I will tell you the exact fix.</p>';
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — DUALFRAME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=dfm20269">
+  <link rel="stylesheet" href="assets/css/portfolio-custom.css?v=dfm20269">
+  <style>
+    /* Plain black header */
+    .portfolio-header {
+      background: #000000;
+      padding: 88px 20px 72px;
+      text-align: center;
+    }
+    .portfolio-header h1 {
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+    .portfolio-header p {
+      color: #cccccc;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.95rem, 1.5vw, 1.125rem);
+      font-weight: 400;
+      margin: 0 auto;
+      max-width: 640px;
+      line-height: 1.5;
+    }
+    @media (max-width: 768px) {
+      .portfolio-header { padding: 56px 16px 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar" id="navbar"></header>
+
+  <div class="portfolio-header">
+    <h1>OUR WORK</h1>
+    <p>Showcasing our finest photography, filmmaking, and brand stories</p>
+  </div>
+
+  <!-- Portfolio Toggle Switch -->
+  <div class="portfolio-toggle" id="portfolioToggle" data-active="photos" role="tablist" aria-label="Portfolio categories">
+    <button class="portfolio-toggle-option active" data-tab="photos" role="tab" aria-selected="true" aria-controls="photos-panel">Photos</button>
+    <button class="portfolio-toggle-option" data-tab="videos" role="tab" aria-selected="false" aria-controls="videos-panel">Videos</button>
+    <div class="portfolio-toggle-slider"></div>
+  </div>
+
+  <section class="section" id="portfolio-section">
+    <div class="container">
+      <!-- This element is required by main.js renderPortfolioPage() -->
+      <div id="portfolio-content"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="footer"></footer>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="assets/js/config.js?v=dfm20269"></script>
+  <script src="assets/js/main.js?v=dfm20269"></script>
+  <!-- Video Lightbox / Modal Template -->
+  <div class="video-lightbox" id="videoLightbox">
+    <div class="video-header">
+      <span class="video-title"></span>
+      <div class="video-tab-buttons"></div>
+      <button class="close-btn" aria-label="Close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <video controls autoplay playsinline>
+      <source src="" type="video/mp4">
+    </video>
+
+    <div class="close-overlay"></div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Set document title from config
+      const p = SITE_CONFIG.portfolio;
+      document.title = `${p?.pageTitle || 'Portfolio'} — ${SITE_CONFIG.brand?.name || 'DUALFRAME'}`;
+    });
+  </script>
+</body>
+</html>
