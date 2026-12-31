@@ -703,10 +703,12 @@ function renderContactPage(ct) {
   const e = el('contact-content');
   if (!e || !ct) return;
 
-  if (e.children.length > 0 && (e.querySelector('#form') || e.querySelector('#my-form'))) {
-    initProjectForm(e);
-    return;
-  }
+   if (
+     e.children.length > 0 &&
+     (e.querySelector("#form") || e.querySelector("#my-form"))
+   ) {
+     return; // contact.html has its own Formspree handler
+   }
 
   const formEndpoint = ct.formAction || 'https://api.web3forms.com/submit';
   const cleanPhone = (ct.phone || '+91 80974 88190').replace(/[^0-9+]/g, '');
@@ -774,7 +776,7 @@ function renderContactPage(ct) {
 
             <div class="form-group">
               <label for="form-email">Your Email <span class="required-star">*</span></label>
-              <input type="email" id="form-email" name="email" placeholder="john@example.com" required autocomplete="email">
+              <input type="email" id="form-email" name="email" placeholder="you@example.com" required autocomplete="email">
             </div>
 
             <div class="form-group">

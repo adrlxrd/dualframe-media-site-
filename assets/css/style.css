@@ -1733,3 +1733,13 @@ p, .feature-card p, .mv-card p, .value-card p, .process-step p,
   .section-header, .about-intro { margin-bottom: 32px; }
   .mv-grid, .values-section, .stats-grid, .services-grid-full { margin-bottom: 48px; }
 }
+
+.field-error {
+  color: #EF4444;
+  font-size: .82rem;
+  margin: 6px 0 0;
+}
+.contact-form input.has-error,
+.contact-form textarea.has-error {
+  border-color: #EF4444 !important;
+}
