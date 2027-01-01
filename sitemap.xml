@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dualframemedia.com/</loc></url>
+  <url><loc>https://dualframemedia.com/about.html</loc></url>
+  <url><loc>https://dualframemedia.com/services.html</loc></url>
+  <url><loc>https://dualframemedia.com/portfolio.html</loc></url>
+  <url><loc>https://dualframemedia.com/testimonials.html</loc></url>
+  <url><loc>https://dualframemedia.com/contact.html</loc></url>
+  <url><loc>https://dualframemedia.com/project.html?p=cafe-and-drinks</loc></url>
+  <url><loc>https://dualframemedia.com/privacy.html</loc></url>
+  <url><loc>https://dualframemedia.com/terms.html</loc></url>
 </urlset>
